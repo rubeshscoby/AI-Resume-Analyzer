@@ -1,0 +1,273 @@
+/* Global Design System */
+:root {
+  /* Color Palette - Premium Dark/Light */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-primary: #3b82f6;
+  /* Vivid Blue */
+  --accent-hover: #2563eb;
+  --accent-glow: rgba(59, 130, 246, 0.5);
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Shapes */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: white;
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-medium) forwards;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* =========================================
+   Responsive Design Overrides
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  /* --- Layout & Typography --- */
+  .container {
+    padding: 1rem !important;
+  }
+
+  h1 {
+    font-size: 2.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  /* --- Navbar Component Overrides --- */
+  /* Target the nav element directly. Since it has inline styles, we need !important */
+  nav {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    /* Stretch to fill width */
+    padding: 1rem !important;
+    gap: 1rem !important;
+    height: auto !important;
+  }
+
+  /* The logo link */
+  nav>a {
+    justify-content: center !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* The container for buttons/user info on the right */
+  nav>div {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Make all buttons full width on mobile for better touch targets */
+  nav .btn,
+  nav button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Logged in user info container */
+  nav>div>div {
+    width: 100% !important;
+    justify-content: space-between !important;
+    margin-top: 0.5rem !important;
+  }
+
+  /* --- Home Page Overrides --- */
+  /* Hero section container */
+  section {
+    margin-bottom: 3rem !important;
+  }
+
+  /* Hero Title */
+  section h1 {
+    font-size: 2.25rem !important;
+    /* Smaller on mobile */
+  }
+
+  /* Hero Actions Container */
+  section>div {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+
+  section .btn {
+    width: 100% !important;
+  }
+
+  /* Features Grid is already auto-fit, but we can ensure it behaves well */
+  div[style*="grid-template-columns"] {
+    gap: 1.5rem !important;
+  }
+
+  /* --- Dashboard Overrides --- */
+  /* Header area with "Dashboard" title and "New Scan" button */
+  header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+
+  header>div {
+    width: 100% !important;
+  }
+
+  header button {
+    width: 100% !important;
+  }
+
+  /* Upload Card */
+  .card div[style*="borderStyle: 'dashed'"] {
+    padding: 2rem 1rem !important;
+  }
+
+  /* Analysis Results Grid */
+  div[style*="display: 'grid'"] {
+    gap: 1.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2rem !important;
+  }
+
+  .card {
+    padding: 1.25rem !important;
+  }
+}
